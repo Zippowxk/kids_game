@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>星际燃料助手 (Star Fuel Helper)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 返回按钮 -->
+        <a href="../index.html" class="back-btn">🏠 返回大厅</a>
+
+        <!-- 星空背景 (Canvas 绘制星星) -->
+        <canvas id="star-canvas"></canvas>
+
+        <!-- 游戏主区域 -->
+        <main>
+            <!-- 火箭区域 -->
+            <div id="rocket-area">
+                <!-- 目标数字显示 -->
+                <div class="target-display">
+                    <span class="label">目标燃料</span>
+                    <span id="target-number">5</span>
+                </div>
+
+                <!-- 火箭容器 -->
+                <div id="rocket-wrapper">
+                    <div id="rocket">
+                        <svg viewBox="0 0 200 400" width="200" height="400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 尾焰 (默认隐藏) -->
+                            <g id="flame" class="hidden">
+                                <path d="M70,360 Q100,450 130,360" fill="#FF5722" opacity="0.8">
+                                    <animate attributeName="d" values="M70,360 Q100,450 130,360; M75,360 Q100,480 125,360; M70,360 Q100,450 130,360" dur="0.2s" repeatCount="indefinite"/>
+                                </path>
+                                <path d="M85,360 Q100,420 115,360" fill="#FFC107">
+                                    <animate attributeName="d" values="M85,360 Q100,420 115,360; M90,360 Q100,440 110,360; M85,360 Q100,420 115,360" dur="0.2s" repeatCount="indefinite"/>
+                                </path>
+                            </g>
+
+                            <!-- 侧翼 -->
+                            <path d="M40,280 L10,360 L60,340 Z" fill="#E91E63"/>
+                            <path d="M160,280 L190,360 L140,340 Z" fill="#E91E63"/>
+
+                            <!-- 机身 -->
+                            <ellipse cx="100" cy="200" rx="60" ry="180" fill="#EEEEEE" stroke="#E0E0E0" stroke-width="2"/>
+                            
+                            <!-- 顶部整流罩 -->
+                            <path d="M40,200 Q100,0 160,200" fill="#E91E63"/>
+
+                            <!-- 燃料管背景 -->
+                            <rect x="80" y="100" width="40" height="200" rx="20" fill="#37474F" stroke="#263238" stroke-width="2"/>
+                            
+                            <!-- 燃料管 (用于 Mask) -->
+                            <mask id="fuel-mask">
+                                <rect x="80" y="100" width="40" height="200" rx="20" fill="white"/>
+                            </mask>
+
+                            <!-- 燃料液面 (动态高度) -->
+                            <rect id="fuel-liquid" x="80" y="300" width="40" height="0" fill="#00E676" mask="url(#fuel-mask)" opacity="0.9">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                            </rect>
+
+                            <!-- 刻度线 -->
+                            <line x1="80" y1="150" x2="120" y2="150" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                            <line x1="80" y1="200" x2="120" y2="200" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                            <line x1="80" y1="250" x2="120" y2="250" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+
+                            <!-- 窗口/驾驶舱 -->
+                            <circle cx="100" cy="80" r="25" fill="#81D4FA" stroke="#4FC3F7" stroke-width="4"/>
+                            <!-- 宇航员简单剪影 -->
+                            <path d="M90,90 Q100,70 110,90 Z" fill="white"/>
+                        </svg>
+                        
+                        <!-- 当前燃料数值显示 (在燃料管中心) -->
+                        <div id="current-fuel-display" class="hidden">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 能量块仓库 -->
+            <div id="fuel-dock">
+                <div class="dock-title">拖拽能量块注入燃料</div>
+                <div id="blocks-container">
+                    <!-- JS 生成能量块 -->
+                </div>
+            </div>
+        </main>
+
+        <div id="message-overlay">
+            <div id="message-text">发射准备!</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

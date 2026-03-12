@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>魔法描绘本 (Magic Sketchbook)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 返回按钮 -->
+        <a href="../index.html" class="back-btn">🏠</a>
+
+        <!-- UI Controls -->
+        <div class="ui-layer">
+            <button id="next-btn" class="action-btn">Next ➔</button>
+            <button id="clear-btn" class="action-btn">↺ Redraw</button>
+        </div>
+
+        <!-- Drawing Area -->
+        <div id="canvas-wrapper">
+            <!-- SVG Container for Target & Final Fill -->
+            <svg id="target-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+                <path id="target-path" d="" fill="none" stroke="#E0E0E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+            <!-- Interactive Canvas -->
+            <canvas id="draw-canvas"></canvas>
+        </div>
+
+        <!-- Completion Feedback -->
+        <div id="feedback-overlay">
+            <div id="star-burst">⭐</div>
+            <div id="item-name">Circle</div>
+        </div>
+    </div>
+
+    <!-- Hidden path for sampling (helper) -->
+    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;">
+        <path id="sampler-path" d="" />
+    </svg>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trae Kids Math Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            margin-top: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            border: 4px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .game-preview {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+        }
+
+        .monster-card { border-color: #88D498; }
+        .monster-preview { background-color: #E0F7FA; }
+        
+        .rocket-card { border-color: #00E676; }
+        .rocket-preview { 
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%); 
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card-desc {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: white;
+            margin-top: 10px;
+        }
+        /* Magic Sketch Card */
+        .sketch-card { border-color: #4ECDC4; }
+        .sketch-preview { background-color: #FDFBF7; color: #4ECDC4; }
+
+        /* Roller Math Card */
+        .roller-card { border-color: #FF6B9D; }
+        .roller-preview {
+            background: linear-gradient(180deg, #5C94FC 0%, #87CEEB 50%, #7CB342 50%, #5D8C32 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .roller-preview::before {
+            content: '🛼';
+            font-size: 4rem;
+            position: absolute;
+            animation: skate 2s ease-in-out infinite;
+        }
+        @keyframes skate {
+            0%, 100% { transform: translateX(-30px) rotate(-10deg); }
+            50% { transform: translateX(30px) rotate(10deg); }
+        }
+
+        /* Baby Run Card */
+        .baby-card { border-color: #FF6B9D; }
+        .baby-preview {
+            background: linear-gradient(180deg, #87CEEB 0%, #98D8AA 100%);
+        }
+
+        /* Magic Word Card */
+        .magic-card { border-color: #FFB7B2; }
+        .magic-preview { background-color: #FFF0F0; }
+
+        /* Star Card */
+        .star-card { border-color: #FACC15; }
+        .star-preview {
+            background: linear-gradient(135deg, #1a1a2e 0%, #4a4a6e 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Trae Kids Games</h1>
+        <div class="subtitle">选择一个游戏开始吧！</div>
+    </header>
+
+    <div class="game-grid">
+        <!-- Roller Math Card -->
+        <a href="/roller-math/index.html" class="game-card roller-card">
+            <div class="game-preview roller-preview">
+            </div>
+            <div class="card-content">
+                <span class="card-title">宝宝轮滑大冒险</span>
+                <span class="card-desc">简单有趣的跑酷游戏，收集糖果，躲避障碍！</span>
+                <div><span class="tag" style="background:#FF6B9D">跑酷 · 简单</span></div>
+            </div>
+        </a>
+
+        <!-- Baby Run Card -->
+        <a href="/baby-run/index.html" class="game-card baby-card">
+            <div class="game-preview baby-preview">
+                🐰
+            </div>
+            <div class="card-content">
+                <span class="card-title">宝宝跑酷</span>
+                <span class="card-desc">3D无限跑酷，躲避障碍，回答问题得高分。</span>
+                <div><span class="tag" style="background:#FF6B9D">跑酷 · 3D</span></div>
+            </div>
+        </a>
+
+        <!-- Monster Math Card -->
+        <a href="/monster-math/index.html" class="game-card monster-card">
+            <div class="game-preview monster-preview">
+                👾
+            </div>
+            <div class="card-content">
+                <span class="card-title">数字小怪兽</span>
+                <span class="card-desc">喂食小怪兽，学习 1-5 的基础减法与计数。</span>
+                <div><span class="tag" style="background:#88D498">数学 · 入门</span></div>
+            </div>
+        </a>
+
+        <!-- Rocket Math Card -->
+        <a href="/rocket-math/index.html" class="game-card rocket-card">
+            <div class="game-preview rocket-preview">
+                🚀
+            </div>
+            <div class="card-content">
+                <span class="card-title">星际燃料助手</span>
+                <span class="card-desc">为火箭注入燃料，学习 10 以内的加法组合。</span>
+                <div><span class="tag" style="background:#00E676">数学 · 进阶</span></div>
+            </div>
+        </a>
+
+        <!-- Magic Word Card -->
+        <a href="/magic-word/index.html" class="game-card magic-card">
+            <div class="game-preview magic-preview">
+                🎒
+            </div>
+            <div class="card-content">
+                <span class="card-title">奇幻单词口袋</span>
+                <span class="card-desc">在场景中寻找物品，学习日常英语单词。</span>
+                <div><span class="tag" style="background:#FFB7B2">英语 · 启蒙</span></div>
+            </div>
+        </a>
+
+        <!-- Starry Trace Card -->
+        <a href="/starry-trace/index.html" class="game-card star-card">
+            <div class="game-preview star-preview">
+                ✨
+            </div>
+            <div class="card-content">
+                <span class="card-title">星光足迹</span>
+                <span class="card-desc">跟随星光书写字母，练习运笔与认知。</span>
+                <div><span class="tag" style="background:#FACC15; color: #333">书写 · 艺术</span></div>
+            </div>
+        </a>
+
+        <!-- Magic Sketch Card -->
+        <a href="/magic-sketch/index.html" class="game-card sketch-card">
+            <div class="game-preview sketch-preview">
+                🎨
+            </div>
+            <div class="card-content">
+                <span class="card-title">魔法描绘本</span>
+                <span class="card-desc">智能吸附式描画，轻松画出完美图形。</span>
+                <div><span class="tag" style="background:#4ECDC4">美术 · 创造</span></div>
+            </div>
+        </a>
+    </div>
+
+</body>
+</html>

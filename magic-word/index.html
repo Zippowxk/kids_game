@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>奇幻单词口袋 (Magic Word Pocket)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- 顶部：返回与状态 -->
+        <header>
+            <a href="../index.html" class="back-btn">🏠</a>
+            
+            <div id="mode-switch">
+                <button class="mode-btn active" data-mode="explore">🔍 探索</button>
+                <button class="mode-btn" data-mode="challenge">🏆 挑战</button>
+            </div>
+
+            <div id="challenge-prompt" class="hidden">
+                <span class="prompt-text">Where is the <span id="target-word-display">Apple</span>?</span>
+                <button id="replay-audio-btn">🔊</button>
+            </div>
+        </header>
+
+        <!-- 主体区域：左侧分类 + 右侧场景 -->
+        <main>
+            <!-- 左侧分类导航 -->
+            <nav id="category-nav">
+                <!-- JS 动态生成分类图标 -->
+            </nav>
+
+            <!-- 右侧场景区域 -->
+            <div id="scene-area">
+                <div id="scene-title">我的家</div>
+                <div id="items-grid">
+                    <!-- JS 动态生成物品 -->
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部：收集口袋 -->
+        <footer>
+            <div class="pocket-container">
+                <div class="pocket-icon">🎒</div>
+                <div class="progress-bar-container">
+                    <div class="progress-text"><span id="collected-count">0</span> / 100</div>
+                    <div class="progress-track">
+                        <div id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="medal-container" class="hidden">
+                    🏅
+                </div>
+            </div>
+        </footer>
+
+        <!-- 全屏撒花 Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <!-- 反馈遮罩 -->
+    <div id="feedback-overlay">
+        <div id="feedback-content">
+            <div id="feedback-emoji">🌟</div>
+            <div id="feedback-word">Apple</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

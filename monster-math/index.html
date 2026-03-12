@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>数字小怪兽 (Monster Math)</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入圆润字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 游戏主容器 -->
+    <div id="game-container">
+        
+        <!-- 返回按钮 -->
+        <a href="../index.html" class="back-btn">🏠 返回大厅</a>
+
+        <!-- 成功时的全屏撒花 Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- 顶部提示区 (可选) -->
+        <header>
+            <h1 class="hidden-mobile">Monster Math</h1>
+        </header>
+
+        <!-- 游戏核心区域 -->
+        <main>
+            <!-- 怪兽区域 -->
+            <div id="monster-area">
+                <!-- 目标数字气泡 -->
+                <div id="target-bubble" class="bounce-in">
+                    <span id="target-number">5</span>
+                </div>
+
+                <!-- SVG 怪兽 (内联 SVG 以便控制) -->
+                <div id="monster" class="breathing">
+                    <svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 身体 -->
+                        <path d="M40,160 C20,100 20,60 60,30 C100,-10 140,10 170,50 C190,90 190,140 160,180 C130,210 70,200 40,160 Z" fill="#88D498" stroke="#55A665" stroke-width="4"/>
+                        <!-- 肚子 -->
+                        <ellipse cx="100" cy="140" rx="40" ry="30" fill="#B9E8C0" />
+                        <!-- 左眼 -->
+                        <circle cx="70" cy="80" r="15" fill="white" stroke="#333" stroke-width="2"/>
+                        <circle cx="70" cy="80" r="5" fill="black"/>
+                        <!-- 右眼 -->
+                        <circle cx="130" cy="80" r="15" fill="white" stroke="#333" stroke-width="2"/>
+                        <circle cx="130" cy="80" r="5" fill="black"/>
+                        <!-- 嘴巴 (作为投放目标区域) -->
+                        <path id="monster-mouth" d="M70,110 Q100,160 130,110" fill="#4A3B32" stroke="#333" stroke-width="3"/>
+                        <!-- 牙齿 -->
+                        <path d="M75,110 L85,125 L95,110" fill="white"/>
+                        <path d="M105,110 L115,125 L125,110" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 饼干供应区 -->
+            <div id="cookie-jar">
+                <div class="cookie-placeholder">
+                    <!-- 这里是源头饼干，用于拖拽生成的克隆体 -->
+                    <div id="draggable-cookie" class="cookie" draggable="true">
+                        <svg viewBox="0 0 60 60" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="30" r="28" fill="#D4A373" stroke="#A8784E" stroke-width="2"/>
+                            <!-- 巧克力豆 -->
+                            <circle cx="20" cy="20" r="3" fill="#4A3B32"/>
+                            <circle cx="40" cy="25" r="4" fill="#4A3B32"/>
+                            <circle cx="30" cy="40" r="3" fill="#4A3B32"/>
+                            <circle cx="15" cy="35" r="3" fill="#4A3B32"/>
+                            <circle cx="45" cy="40" r="3" fill="#4A3B32"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- 反馈提示 -->
+        <div id="feedback-overlay">
+            <div id="success-message">🎉 太棒了! 🎉</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

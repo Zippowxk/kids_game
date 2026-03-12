@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>星光足迹 (Starry Trace)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- 返回按钮 -->
+        <a href="../index.html" class="back-btn">🏠</a>
+
+        <!-- 顶部控制栏 -->
+        <div id="controls">
+            <!-- JS Generated A-Z -->
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="trace-canvas"></canvas>
+
+        <!-- 底部提示与动画容器 -->
+        <div id="feedback-area">
+            <div id="instruction-text">Let's write A!</div>
+            <div id="reward-container" class="hidden">
+                <div id="reward-icon">🍎</div>
+                <div id="reward-text">A is for Apple!</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
